@@ -25,7 +25,7 @@ async def start(body: UsernameBody):
 
 @router.post("/stop")
 async def stop(body: OptionalUsernameBody | None = None):
-    await session_service.disconnect(body.username if body else None)
+    await session_service.disconnect((body.username if body else None) or None)
     return {"ok": True}
 
 
