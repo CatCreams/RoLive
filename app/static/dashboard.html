@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoLive — TikTok Interactive Games</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box }
+
+    :root {
+      --bg: #06070f;
+      --bg2: #0a0c1a;
+      --panel: #11132a;
+      --panel2: #171a38;
+      --border: rgba(255, 255, 255, .08);
+      --border2: rgba(255, 255, 255, .16);
+      --pink: #ec4899;
+      --pink2: #f472b6;
+      --cyan: #22d3ee;
+      --cyan2: #67e8f9;
+      --purple: #7c3aed;
+      --purple2: #a78bfa;
+      --gold: #f59e0b;
+      --gold2: #fde68a;
+      --green: #4ade80;
+      --red: #f87171;
+      --text: #e7eaf3;
+      --text2: #99a2b8;
+      --text3: #545d78;
+      --r: 14px;
+    }
+
+    html, body { min-height: 100%; overflow-x: hidden }
+
+    body {
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(124, 58, 237, .18), transparent 60%),
+        radial-gradient(800px 500px at 110% 10%, rgba(236, 72, 153, .14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 28px 48px; }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px }
+
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple), var(--gold));
+      display: grid; place-items: center;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, .35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem; font-weight: 800; color: #fff; letter-spacing: -.3px;
+      display: flex; align-items: center; gap: 2px;
+    }
+
+    .brand-text h1 .live { color: var(--cyan) }
+
+    .brand-text p { font-size: .7rem; color: var(--text3); margin-top: 1px; letter-spacing: .3px }
+
+    .hdr-right { display: flex; align-items: center; gap: 10px }
+
+    .status-pill {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      font-size: .71rem; font-weight: 600;
+    }
+
+    .status-pill.on { background: rgba(74, 222, 128, .1); border: 1px solid rgba(74, 222, 128, .25); color: var(--green) }
+    .status-pill.off { background: rgba(248, 113, 113, .08); border: 1px solid rgba(248, 113, 113, .18); color: var(--red) }
+
+    .status-pill .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor; box-shadow: 0 0 6px currentColor;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: .3 } }
+
+    .game-btn {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff; border: none; padding: 9px 20px; border-radius: 999px;
+      font-size: .8rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, .3);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .game-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(236, 72, 153, .45) }
+
+    /* ---------- Hero: carousel + sidebar ---------- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .carousel {
+      position: relative;
+      background: linear-gradient(135deg, #140b2e 0%, #1a0f3d 55%, #230f33 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      min-height: 280px;
+    }
+
+    .slide {
+      display: none;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      padding: 28px 30px;
+      min-height: 280px;
+    }
+    .slide.active { display: grid }
+
+    .slide-left { display: flex; flex-direction: column; justify-content: center; gap: 10px; position: relative }
+
+    .crown-stage {
+      position: absolute; top: -6px; right: 8px;
+      font-size: 4.2rem; filter: drop-shadow(0 8px 20px rgba(245, 158, 11, .45));
+      animation: float 3.5s ease-in-out infinite;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+
+    .slide-eyebrow { font-size: .78rem; font-weight: 600; color: var(--text2) }
+
+    .slide-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.9rem; font-weight: 800; line-height: 1.15; color: #fff;
+      max-width: 320px;
+    }
+    .slide-title .accent {
+      background: linear-gradient(90deg, var(--cyan), var(--purple2), var(--pink2));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .pro-badge {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      background: linear-gradient(135deg, #3a2a0a, #1d1407);
+      border: 1px solid rgba(245, 158, 11, .5);
+      color: var(--gold2); font-family: 'Space Grotesk', sans-serif; font-weight: 800;
+      font-size: 1.3rem; letter-spacing: 1px; padding: 8px 22px; border-radius: 10px;
+      box-shadow: inset 0 0 14px rgba(245, 158, 11, .12), 0 0 18px rgba(245, 158, 11, .18);
+    }
+
+    .price-row { display: flex; align-items: baseline; gap: 6px; margin-top: 2px }
+    .price-row .amt { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 800; color: #fff }
+    .price-row .per { font-size: .75rem; color: var(--text2) }
+
+    .slide-tag { font-size: .72rem; color: var(--text3); margin-top: 2px }
+
+    .slide-right {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .slide-right-hd { font-size: .82rem; font-weight: 700; color: #fff; margin-bottom: 2px }
+    .slide-right-hd span { color: var(--cyan) }
+
+    .perk { display: flex; gap: 10px; align-items: flex-start }
+    .perk-ico {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: .82rem;
+    }
+    .perk-title { font-size: .75rem; font-weight: 700; color: #fff }
+    .perk-desc { font-size: .66rem; color: var(--text3); line-height: 1.4; margin-top: 1px }
+
+    .cta-row { margin-top: auto; padding: 0 30px 22px }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff; border: none; padding: 11px 22px; border-radius: 999px;
+      font-size: .82rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(236, 72, 153, .3);
+      transition: transform .2s;
+    }
+    .cta-btn:hover { transform: translateY(-1px) }
+
+    .car-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255, 255, 255, .06); border: 1px solid var(--border2);
+      color: #fff; display: grid; place-items: center; cursor: pointer;
+      font-size: .9rem; transition: background .2s; z-index: 5;
+    }
+    .car-arrow:hover { background: rgba(255, 255, 255, .14) }
+    .car-prev { left: 12px } .car-next { right: 12px }
+
+    .car-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px }
+    .car-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .25); cursor: pointer; transition: background .2s, width .2s }
+    .car-dot.active { background: var(--cyan); width: 18px; border-radius: 4px }
+
+    /* ---------- Sidebar panels ---------- */
+    .side-stack { display: flex; flex-direction: column; gap: 16px }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px 16px 14px;
+    }
+
+    .panel-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px }
+    .panel-title { font-size: .85rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px }
+    .panel-tag { font-size: .62rem; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .4px }
+
+    .rank-row { display: flex; align-items: center; gap: 9px; padding: 7px 0 }
+    .rank-row + .rank-row { border-top: 1px solid rgba(255, 255, 255, .04) }
+    .rank-num {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: .66rem; font-weight: 800; color: #fff;
+      background: var(--panel2);
+    }
+    .rank-num.r1 { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #2b1a00 }
+    .rank-num.r2 { background: linear-gradient(135deg, #c7cedb, #8d97ad); color: #1c1f29 }
+    .rank-num.r3 { background: linear-gradient(135deg, #d4875a, #a9623a); color: #2b1505 }
+
+    .rank-av {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; object-fit: cover;
+      background: var(--panel2); border: 1px solid var(--border2);
+    }
+    .rank-name { font-size: .73rem; font-weight: 600; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    .rank-val { font-size: .73rem; font-weight: 700; color: var(--gold2); flex-shrink: 0 }
+    .rank-val.viewers { color: var(--cyan) }
+
+    .panel-empty { font-size: .74rem; color: var(--text3); padding: 10px 0 6px }
+
+    .panel-sub { font-size: .66rem; font-weight: 700; color: var(--text3); letter-spacing: .6px; text-transform: uppercase; margin: 10px 0 4px; padding-top: 8px; border-top: 1px dashed var(--border) }
+
+    .feed-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: .72rem }
+    .feed-row .em { flex-shrink: 0 }
+    .feed-row .who { font-weight: 700; color: #fff; flex-shrink: 0 }
+    .feed-row .what { color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+
+    /* ---------- Mini stats ---------- */
+    .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px }
+
+    .mstat {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .mstat-ico {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: .95rem;
+      background: var(--panel2);
+    }
+    .ms-lbl { font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--text3) }
+    .ms-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #fff; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+
+    /* ---------- Live Now ---------- */
+    .section-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px }
+    .section-title { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fff }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--red); color: #fff; font-size: .62rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; letter-spacing: .4px;
+    }
+    .live-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: blink 1s infinite }
+
+    .section-count { font-size: .76rem; color: var(--text3) }
+
+    .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 20px }
+
+    .lcard {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: border-color .2s, transform .18s, background .2s;
+    }
+    .lcard:hover { border-color: var(--border2); transform: translateY(-2px) }
+    .lcard.selected { border-color: var(--cyan); background: var(--panel2); box-shadow: 0 0 0 1px var(--cyan), 0 8px 24px rgba(34, 211, 238, .12) }
+    .lcard.offline { opacity: .55; cursor: default }
+
+    .lcard .live-ribbon {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--red); color: #fff; font-size: .52rem; font-weight: 800;
+      padding: 2px 6px; border-radius: 4px; letter-spacing: .4px;
+    }
+
+    .lcard-av { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; position: relative; overflow: hidden; background: var(--panel2) }
+    .lcard-av img { width: 100%; height: 100%; object-fit: cover; display: block }
+    .lcard-av .init { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; font-size: .85rem }
+
+    .lcard-info { flex: 1; min-width: 0 }
+    .lcard-name { font-size: .8rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .lcard-meta { font-size: .66rem; color: var(--text2); margin-top: 2px; display: flex; gap: 8px }
+    .lcard-meta b { color: var(--text) }
+
+    .empty-block {
+      grid-column: 1 / -1; background: var(--panel); border: 1px dashed var(--border2);
+      border-radius: var(--r); padding: 42px; text-align: center; color: var(--text3); font-size: .82rem;
+    }
+
+    /* ---------- Chat panel ---------- */
+    .chat-panel {
+      background: var(--panel); border: 1px solid var(--cyan); border-radius: var(--r);
+      overflow: hidden; margin-bottom: 20px;
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, .15), 0 12px 32px rgba(0, 0, 0, .35);
+    }
+    .chat-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      background: rgba(34, 211, 238, .06);
+    }
+    .chat-title { display: flex; align-items: center; gap: 9px; font-size: .82rem; font-weight: 700; color: #fff }
+    .chat-title img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--panel2) }
+    .chat-offline-tag { font-size: .6rem; color: var(--text3); font-weight: 600; padding: 2px 7px; border: 1px solid var(--border2); border-radius: 999px }
+    .chat-close { cursor: pointer; color: var(--text3); font-size: .9rem; padding: 4px 8px; border-radius: 6px; transition: background .2s, color .2s }
+    .chat-close:hover { background: rgba(255, 255, 255, .08); color: #fff }
+
+    .chat-body { max-height: 280px; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px }
+
+    .cmsg { display: flex; gap: 8px; align-items: flex-start; font-size: .76rem; animation: msg-in .22s ease }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+    .cmsg .who { font-weight: 700; color: var(--cyan2); flex-shrink: 0 }
+    .cmsg .txt { color: var(--text); word-break: break-word }
+    .cmsg.gift .txt { color: var(--gold2) }
+    .cmsg.like .txt { color: var(--pink2) }
+    .cmsg.follow .txt { color: var(--green) }
+
+    .chat-empty { text-align: center; color: var(--text3); font-size: .76rem; padding: 24px 0 }
+
+    ::-webkit-scrollbar { width: 4px }
+    ::-webkit-scrollbar-track { background: transparent }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, .35); border-radius: 3px }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: var(--panel2); border: 1px solid var(--border2);
+      color: #fff; font-size: .78rem; font-weight: 600;
+      padding: 12px 18px; border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity .25s, transform .25s; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: none }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr }
+      .slide { grid-template-columns: 1fr }
+      .crown-stage { position: static; margin-bottom: 8px }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px }
+      .mini-stats { grid-template-columns: repeat(2, 1fr) }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <div class="brand-badge">🎮</div>
+        <div class="brand-text">
+          <h1>Ro<span class="live">Live</span></h1>
+          <p>TikTok Interactive Games</p>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div id="global-badge" class="status-pill off">
+          <span class="dot"></span>
+          <span id="badge-text">0 Live</span>
+        </div>
+        <a class="game-btn" id="rb-link" href="#" target="_blank">🎮 Open Game</a>
+      </div>
+    </header>
+
+    <!-- Hero: carousel + sidebar -->
+    <div class="hero-grid">
+      <div class="carousel">
+        <button class="car-arrow car-prev" onclick="prevSlide()">‹</button>
+        <button class="car-arrow car-next" onclick="nextSlide()">›</button>
+
+        <div class="slide active" data-slide="0">
+          <div class="slide-left">
+            <div class="crown-stage">👑</div>
+            <div class="slide-eyebrow">Upgrade to</div>
+            <div class="slide-title">Upgrade to <span class="accent">Subscription</span></div>
+            <div class="pro-badge">👑 PRO</div>
+            <div class="price-row">
+              <span class="amt">Rp 25.000</span>
+              <span class="per">/ bulan</span>
+            </div>
+            <div class="slide-tag">More Benefits · More Fun · More For You!</div>
+          </div>
+          <div class="slide-right">
+            <div class="slide-right-hd">Keuntungan <span>Subscription Pro</span></div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(236,72,153,.15);color:var(--pink2)">🔴</div>
+              <div>
+                <div class="perk-title">Live Streaming Prioritas</div>
+                <div class="perk-desc">Dapatkan akses lebih cepat ke room live favorit kamu.</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(34,211,238,.15);color:var(--cyan)">🎁</div>
+              <div>
+                <div class="perk-title">Hadiah &amp; Gift Eksklusif</div>
+                <div class="perk-desc">Nikmati gift spesial yang hanya tersedia untuk Pro member.</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(124,58,237,.18);color:var(--purple2)">💎</div>
+              <div>
+                <div class="perk-title">Badge Pro Unik</div>
+                <div class="perk-desc">Tampilkan badge spesial di profil kamu.</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(245,158,11,.15);color:var(--gold)">⭐</div>
+              <div>
+                <div class="perk-title">Akses Game Premium</div>
+                <div class="perk-desc">Mainkan game dengan hadiah dan event khusus member.</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(74,222,128,.15);color:var(--green)">%</div>
+              <div>
+                <div class="perk-title">Diskon &amp; Bonus Khusus</div>
+                <div class="perk-desc">Dapatkan penawaran dan bonus setiap bulan.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" data-slide="1">
+          <div class="slide-left">
+            <div class="crown-stage">🏆</div>
+            <div class="slide-eyebrow">Event Komunitas</div>
+            <div class="slide-title">Kumpulkan <span class="accent">Gift</span>, Naik Ke Puncak Leaderboard!</div>
+            <div class="slide-tag">Top gifter tiap bulan dapat reward spesial dari streamer favorit.</div>
+          </div>
+          <div class="slide-right">
+            <div class="slide-right-hd">Cara Ikutan</div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(236,72,153,.15);color:var(--pink2)">1️⃣</div>
+              <div>
+                <div class="perk-title">Masuk ke salah satu Live</div>
+                <div class="perk-desc">Pilih streamer yang lagi live di bagian "Live Now".</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(245,158,11,.15);color:var(--gold)">🎁</div>
+              <div>
+                <div class="perk-title">Kirim Gift</div>
+                <div class="perk-desc">Setiap gift otomatis masuk ke papan Top Gift.</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-ico" style="background:rgba(74,222,128,.15);color:var(--green)">🏆</div>
+              <div>
+                <div class="perk-title">Naik Peringkat</div>
+                <div class="perk-desc">Pantau posisi kamu real-time di panel Top Gift.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="cta-btn" onclick="showToast('Fitur subscription segera hadir 🚀')">👑 Join Subscription Pro →</button>
+        </div>
+
+        <div class="car-dots" id="car-dots"></div>
+      </div>
+
+      <div class="side-stack">
+        <div class="panel">
+          <div class="panel-hd">
+            <div class="panel-title">🎁 Top Gift</div>
+            <div class="panel-tag">Sepanjang waktu</div>
+          </div>
+          <div id="top-gift-list"><div class="panel-empty">Menunggu gift pertama…</div></div>
+          <div class="panel-sub">Gift Masuk</div>
+          <div id="gift-feed-list"><div class="panel-empty">Belum ada gift.</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">
+            <div class="panel-title">🏆 Top Streamer</div>
+            <div class="panel-tag">Penonton</div>
+          </div>
+          <div id="top-streamer-list"><div class="panel-empty">Belum ada streamer live.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini stats -->
+    <div class="mini-stats">
+      <div class="mstat">
+        <div class="mstat-ico" style="color:var(--gold)">🎁</div>
+        <div>
+          <div class="ms-lbl">Top Gift</div>
+          <div class="ms-val" id="ms-topgift">0</div>
+        </div>
+      </div>
+      <div class="mstat">
+        <div class="mstat-ico" style="color:var(--purple2)">👑</div>
+        <div>
+          <div class="ms-lbl">Top Streamer</div>
+          <div class="ms-val" id="ms-topstreamer">—</div>
+        </div>
+      </div>
+      <div class="mstat">
+        <div class="mstat-ico" style="color:var(--pink2)">🎀</div>
+        <div>
+          <div class="ms-lbl">Total Gift</div>
+          <div class="ms-val" id="ms-totalgift">0</div>
+        </div>
+      </div>
+      <div class="mstat">
+        <div class="mstat-ico" style="color:var(--cyan)">📹</div>
+        <div>
+          <div class="ms-lbl">Streamer Aktif</div>
+          <div class="ms-val" id="ms-active">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat panel (muncul saat streamer dipilih) -->
+    <div class="chat-panel" id="chat-panel" style="display:none">
+      <div class="chat-hd">
+        <div class="chat-title">
+          <img id="chat-av" src="" alt="">
+          <span>💬 Live Chat — <span id="chat-username">@</span></span>
+          <span class="chat-offline-tag" id="chat-offline-tag" style="display:none">offline</span>
+        </div>
+        <div class="chat-close" onclick="deselectStreamer()">✕ Tutup</div>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="chat-empty">Menunggu pesan dari live ini…</div>
+      </div>
+    </div>
+
+    <!-- Live Now -->
+    <div class="section-hd">
+      <div class="section-title">Live Now <span class="live-badge">LIVE</span></div>
+      <div class="section-count"><span id="live-count">0</span> streamer</div>
+    </div>
+    <div class="lgrid" id="lgrid">
+      <div class="empty-block">Belum ada streamer yang live.</div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // ---------- Carousel ----------
+    let slideIdx = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsWrap = document.getElementById('car-dots');
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'car-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goSlide(i);
+      dotsWrap.appendChild(d);
+    });
+    function goSlide(i) {
+      slideIdx = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === slideIdx));
+      dotsWrap.querySelectorAll('.car-dot').forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+    }
+    function nextSlide() { goSlide(slideIdx + 1) }
+    function prevSlide() { goSlide(slideIdx - 1) }
+    setInterval(nextSlide, 7000);
+
+    // ---------- Helpers ----------
+    function fmt(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(n) }
+    function initials(u) { return (u || '?').slice(0, 2).toUpperCase() }
+    function gradientFor(u) {
+      const g = [['#7c3aed', '#06b6d4'], ['#ec4899', '#f59e0b'], ['#059669', '#3b82f6'], ['#dc2626', '#f97316']];
+      let h = 0; for (const c of (u || '')) h = (h * 31 + c.charCodeAt(0)) & 0xffff;
+      const [a, b] = g[h % g.length]; return `linear-gradient(135deg,${a},${b})`;
+    }
+
+    // ---------- State ----------
+    let allSessions = [];
+    let allEvents = [];   // capped list of recent events, newest last
+    let selectedUser = null;
+    const seenEventIds = new Set();
+
+    // ---------- Live Now grid ----------
+    function renderLiveGrid() {
+      const grid = document.getElementById('lgrid');
+      document.getElementById('live-count').textContent = allSessions.filter(s => s.connected).length;
+
+      if (!allSessions.length) {
+        grid.innerHTML = `<div class="empty-block">Belum ada streamer yang live.</div>`;
+        return;
+      }
+
+      grid.innerHTML = allSessions.map(s => `
+        <div class="lcard ${s.connected ? '' : 'offline'} ${selectedUser === s.username ? 'selected' : ''}"
+             data-user="${s.username}" onclick="${s.connected ? `selectStreamer('${s.username}')` : ''}">
+          ${s.connected ? '<div class="live-ribbon">LIVE</div>' : ''}
+          <div class="lcard-av" style="background:${gradientFor(s.username)}">
+            <img src="/api/avatar/${s.username}" alt="@${s.username}"
+                 onload="this.parentElement.style.background='transparent'"
+                 onerror="this.style.display='none'">
+            <span class="init">${initials(s.username)}</span>
+          </div>
+          <div class="lcard-info">
+            <div class="lcard-name">@${s.username}</div>
+            <div class="lcard-meta">
+              <span>👁️ <b>${s.viewer_count != null ? fmt(s.viewer_count) : '—'}</b></span>
+              <span>🎁 <b>${fmt(s.stats?.gift || 0)}</b></span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Mini stats + Top Streamer panel ----------
+    function renderStatsAndTopStreamer() {
+      const liveSorted = allSessions.filter(s => s.connected)
+        .sort((a, b) => (b.viewer_count || 0) - (a.viewer_count || 0));
+
+      let tg = 0;
+      allSessions.forEach(s => { tg += s.stats?.gift || 0 });
+      document.getElementById('ms-totalgift').textContent = fmt(tg);
+      document.getElementById('ms-active').textContent = allSessions.filter(s => s.connected).length;
+      document.getElementById('ms-topstreamer').textContent = liveSorted.length ? '@' + liveSorted[0].username : '—';
+
+      const badge = document.getElementById('global-badge');
+      const liveN = liveSorted.length;
+      badge.className = liveN > 0 ? 'status-pill on' : 'status-pill off';
+      document.getElementById('badge-text').textContent = `${liveN} Live`;
+
+      const box = document.getElementById('top-streamer-list');
+      if (!liveSorted.length) {
+        box.innerHTML = `<div class="panel-empty">Belum ada streamer live.</div>`;
+        return;
+      }
+      box.innerHTML = liveSorted.slice(0, 5).map((s, i) => `
+        <div class="rank-row">
+          <div class="rank-num ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}">${i + 1}</div>
+          <img class="rank-av" src="/api/avatar/${s.username}" onerror="this.style.visibility='hidden'">
+          <div class="rank-name">@${s.username}</div>
+          <div class="rank-val viewers">${s.viewer_count != null ? fmt(s.viewer_count) : '—'} 👁️</div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Top Gift panel (leaderboard + incoming feed) ----------
+    async function fetchTopGift() {
+      try {
+        const r = await fetch('/api/leaderboard/global?limit=5');
+        if (!r.ok) return;
+        const rows = await r.json();
+        const box = document.getElementById('top-gift-list');
+        document.getElementById('ms-topgift').textContent = rows.length ? fmt(rows[0].coins) : '0';
+        if (!rows.length) {
+          box.innerHTML = `<div class="panel-empty">Menunggu gift pertama…</div>`;
+          return;
+        }
+        box.innerHTML = rows.map(row => `
+          <div class="rank-row">
+            <div class="rank-num ${row.rank === 1 ? 'r1' : row.rank === 2 ? 'r2' : row.rank === 3 ? 'r3' : ''}">${row.rank}</div>
+            <img class="rank-av" src="${row.avatarUrl}" onerror="this.style.visibility='hidden'">
+            <div class="rank-name">${row.name}</div>
+            <div class="rank-val">${fmt(row.coins)} 🪙</div>
+          </div>
+        `).join('');
+      } catch (e) { /* silent — retried next interval */ }
+    }
+
+    function renderGiftFeed() {
+      const box = document.getElementById('gift-feed-list');
+      const gifts = allEvents.filter(e => e.type === 'gift').slice(-5).reverse();
+      if (!gifts.length) {
+        box.innerHTML = `<div class="panel-empty">Belum ada gift.</div>`;
+        return;
+      }
+      box.innerHTML = gifts.map(e => `
+        <div class="feed-row">
+          <span class="em">🎁</span>
+          <span class="who">${e.sender || 'unknown'}</span>
+          <span class="what">${e.giftName || 'gift'} × ${e.count || 1} → @${e.username}</span>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Chat panel (per selected streamer) ----------
+    function selectStreamer(username) {
+      selectedUser = username;
+      document.getElementById('chat-panel').style.display = 'block';
+      document.getElementById('chat-username').textContent = '@' + username;
+      document.getElementById('chat-av').src = `/api/avatar/${username}`;
+      renderLiveGrid();
+      renderChatPanel();
+    }
+
+    function deselectStreamer() {
+      selectedUser = null;
+      document.getElementById('chat-panel').style.display = 'none';
+      renderLiveGrid();
+    }
+
+    function renderChatPanel() {
+      if (!selectedUser) return;
+
+      const sess = allSessions.find(s => s.username === selectedUser);
+      document.getElementById('chat-offline-tag').style.display = (sess && sess.connected) ? 'none' : 'inline-block';
+
+      const body = document.getElementById('chat-body');
+      const msgs = allEvents.filter(e => e.username === selectedUser).slice(-60);
+
+      if (!msgs.length) {
+        body.innerHTML = `<div class="chat-empty">Menunggu pesan dari live ini…</div>`;
+        return;
+      }
+
+      const wasAtBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 12;
+
+      body.innerHTML = msgs.map(e => {
+        let text = '';
+        if (e.type === 'chat') text = e.message || '';
+        else if (e.type === 'gift') text = `mengirim 🎁 ${e.giftName || 'gift'} × ${e.count || 1}`;
+        else if (e.type === 'like') text = `mengirim ❤️ × ${e.count || 1}`;
+        else if (e.type === 'follow') text = `mulai follow`;
+        return `<div class="cmsg ${e.type}"><span class="who">${e.sender || 'unknown'}:</span><span class="txt">${text}</span></div>`;
+      }).join('');
+
+      if (wasAtBottom) body.scrollTop = body.scrollHeight;
+    }
+
+    // ---------- Polling ----------
+    async function fetchDash() {
+      try {
+        const r = await fetch('/api/dashboard'); if (!r.ok) return;
+        const d = await r.json();
+        allSessions = d.sessions || [];
+        renderLiveGrid();
+        renderStatsAndTopStreamer();
+        renderChatPanel();
+
+        const url = d.roblox?.url || '#';
+        document.getElementById('rb-link').href = url;
+      } catch (e) { /* silent — retried next interval */ }
+    }
+
+    async function fetchEvents() {
+      try {
+        const r = await fetch('/api/events'); if (!r.ok) return;
+        const items = await r.json();
+        let changed = false;
+        for (const ev of items) {
+          const key = ev.eventId || `${ev.type}-${ev.timestamp}-${ev.sender}-${ev.username}`;
+          if (seenEventIds.has(key)) continue;
+          seenEventIds.add(key);
+          if (seenEventIds.size > 4000) seenEventIds.delete(seenEventIds.values().next().value);
+          allEvents.push(ev);
+          changed = true;
+        }
+        if (allEvents.length > 400) allEvents = allEvents.slice(-400);
+        if (changed) {
+          renderGiftFeed();
+          renderChatPanel();
+        }
+      } catch (e) { /* silent — retried next interval */ }
+    }
+
+    fetchDash(); fetchEvents(); fetchTopGift();
+    setInterval(fetchDash, 4000);
+    setInterval(fetchEvents, 2500);
+    setInterval(fetchTopGift, 8000);
+  </script>
+</body>
+
+</html>

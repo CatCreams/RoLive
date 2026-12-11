@@ -1,0 +1,6 @@
+TikTokLive==6.4.3
+fastapi
+uvicorn
+httpx
+python-dotenv
+Pillow
