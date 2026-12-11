@@ -1,4 +1,3 @@
-# Location: app/services/roblox.py
 import asyncio
 import json
 import time
@@ -8,9 +7,45 @@ from app.core.http import get_client
 
 _playing_cache: tuple[float, int] = (0.0, 0)
 
+PUSH_FIELDS = (
+    "eventId",
+    "type",
+    "username",
+    "timestamp",
+    "sender",
+    "senderUid",
+    "giftId",
+    "giftName",
+    "count",
+    "isFinal",
+    "message",
+)
+PUSH_MAX_CHARS = 1000
+MESSAGE_MAX_CHARS = 200
+
+
+def build_push_payload(event: dict) -> str:
+    slim = {key: event[key] for key in PUSH_FIELDS if key in event}
+    message = slim.get("message")
+    if isinstance(message, str) and len(message) > MESSAGE_MAX_CHARS:
+        slim["message"] = message[:MESSAGE_MAX_CHARS]
+
+    payload = json.dumps(slim, ensure_ascii=False, separators=(",", ":"))
+    if len(payload) > PUSH_MAX_CHARS and "message" in slim:
+        slim.pop("message")
+        payload = json.dumps(slim, ensure_ascii=False, separators=(",", ":"))
+    if len(payload) > PUSH_MAX_CHARS:
+        print(f"[Push] Payload terlalu besar ({len(payload)}), dilewati: {slim.get('eventId')}")
+        return ""
+    return payload
+
 
 async def push_event(event: dict) -> None:
     if not settings.ROBLOX_API_KEY or not settings.UNIVERSE_ID:
+        return
+
+    payload = build_push_payload(event)
+    if not payload:
         return
 
     url = (
@@ -19,15 +54,12 @@ async def push_event(event: dict) -> None:
     )
     headers = {"x-api-key": settings.ROBLOX_API_KEY, "Content-Type": "application/json"}
 
-    k = settings.ROBLOX_API_KEY
-    print(f"[Push] key len={len(k)} start={k[:6]!r} end={k[-6:]!r} universe={settings.UNIVERSE_ID!r} topic={settings.MESSAGING_TOPIC!r}")
-    
     for attempt in range(1, settings.PUSH_MAX_RETRY + 1):
         try:
             r = await get_client().post(
                 url,
                 headers=headers,
-                json={"message": json.dumps(event)},
+                json={"message": payload},
                 timeout=settings.PUSH_TIMEOUT,
             )
             if r.status_code == 429 or r.status_code >= 500:
