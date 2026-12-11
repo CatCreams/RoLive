@@ -19,6 +19,9 @@ async def push_event(event: dict) -> None:
     )
     headers = {"x-api-key": settings.ROBLOX_API_KEY, "Content-Type": "application/json"}
 
+    k = settings.ROBLOX_API_KEY
+    print(f"[Push] key len={len(k)} start={k[:6]!r} end={k[-6:]!r} universe={settings.UNIVERSE_ID!r} topic={settings.MESSAGING_TOPIC!r}")
+    
     for attempt in range(1, settings.PUSH_MAX_RETRY + 1):
         try:
             r = await get_client().post(
