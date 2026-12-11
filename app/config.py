@@ -10,8 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def _env(name: str, default: str = "") -> str:
-    val = os.environ.get(name, default).strip()
-    return val if val else default
+    return os.environ.get(name, default).strip()
 
 
 class Settings:
