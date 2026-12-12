@@ -9,11 +9,16 @@ let pollTimer = null;
 const seen = new Set();
 
 function messageRow(ev) {
+  const host = ev.senderUid && ev.senderUid === ev.username;
+  const name = host
+    ? `${esc(ev.username)} <span class="chat-host">(host)</span>`
+    : esc(ev.sender || '—');
+
   return `
     <li class="chat-row">
       ${avatarMarkup(ev.senderUid || ev.sender || '?')}
       <div class="chat-who">
-        <div class="chat-name">${esc(ev.sender || '—')}</div>
+        <div class="chat-name">${name}</div>
         <div class="chat-msg">${esc(ev.message || '')}</div>
       </div>
     </li>`;

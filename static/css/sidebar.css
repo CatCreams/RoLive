@@ -144,6 +144,50 @@
   display: none;
 }
 
+.sidebar-foot {
+  margin-top: auto;
+  padding: 16px 12px 20px;
+}
+
+.sidebar.collapsed .sidebar-foot {
+  padding: 16px 14px 20px;
+}
+
+.btn-game-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  color: #fff;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-game-side small {
+  display: block;
+  font-size: .68rem;
+  font-weight: 500;
+  opacity: .9;
+}
+
+.gm-ic {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed .btn-game-side {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sidebar.collapsed .gm-text {
+  display: none;
+}
+
 .mobile-menu-btn,
 .sidebar-backdrop {
   display: none;

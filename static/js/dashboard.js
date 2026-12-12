@@ -38,8 +38,6 @@ function renderSessions(sessions) {
   $('st-gifts').textContent = fmt(gifts);
   $('st-topstreamer').textContent = ranked[0] ? `@${ranked[0].username}` : '—';
   $('live-count').textContent = `${live.length} streamer`;
-  $('global-badge').className = live.length ? 'pill on' : 'pill off';
-  $('badge-text').textContent = `${live.length} Live`;
 
   $('sgrid').innerHTML = live.length
     ? live.map(streamerCard).join('')
