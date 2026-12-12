@@ -76,8 +76,17 @@ def poll(limit: int) -> list[dict]:
     return items
 
 
-def peek(limit: int) -> list[dict]:
-    return list(queue)[-limit:]
+def peek(
+    limit: int,
+    username: str | None = None,
+    type_: str | None = None,
+) -> list[dict]:
+    events = list(queue)
+    if username:
+        events = [e for e in events if e["username"] == username]
+    if type_:
+        events = [e for e in events if e["type"] == type_]
+    return events[-limit:]
 
 
 async def disconnect(username: str | None = None) -> None:
