@@ -1,0 +1,164 @@
+/* Location: static/css/sidebar.css */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 232px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  transition: width .25s ease;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 76px;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 24px;
+}
+
+.sidebar.collapsed .sidebar-top {
+  justify-content: center;
+  padding: 20px 0 24px;
+}
+
+.sidebar.collapsed .sidebar-logo-img {
+  display: none;
+}
+
+.sidebar-logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sidebar-logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.lg-ro {
+  color: var(--text);
+}
+
+.lg-live {
+  color: var(--blue);
+}
+
+.sidebar-toggle {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--text2);
+  cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+  border-color: var(--line2);
+  color: var(--text);
+}
+
+.toggle-ic {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.sidebar.collapsed .sidebar-nav {
+  padding: 0 14px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text2);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 10px;
+}
+
+.nav-item:hover {
+  background: #0b1428;
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: rgba(59, 130, 246, .15);
+  color: var(--blue);
+}
+
+.nav-ic {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-label {
+  overflow: hidden;
+}
+
+.sidebar.collapsed .nav-label {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 80;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .6);
+  }
+
+  .sidebar.collapsed {
+    width: 0;
+    border: 0;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+}
