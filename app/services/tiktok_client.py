@@ -53,7 +53,7 @@ def _sender(event) -> dict:
 
 async def _announce_streamer(username: str, url: str) -> None:
     if await avatar.precache(username, url):
-        await roblox.push_event({
+        roblox.enqueue_push({
             "type": "streamer_connected",
             "username": username,
             "streamerAvatar": url,

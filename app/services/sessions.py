@@ -1,5 +1,4 @@
 # Location: app/services/sessions.py
-import asyncio
 import time
 import uuid
 from collections import deque
@@ -10,7 +9,6 @@ from app.services import roblox
 
 queue: deque[dict] = deque(maxlen=settings.MAX_QUEUE)
 sessions: dict[str, dict] = {}
-_lock = asyncio.Lock()
 
 
 def normalize(username: str) -> str:
@@ -67,7 +65,7 @@ def enqueue(username: str, type_: str, payload: dict) -> dict | None:
     }
     queue.append(event)
     sess["stats"][type_] = sess["stats"].get(type_, 0) + 1
-    spawn(roblox.push_event(event))
+    roblox.enqueue_push(event)
     return event
 
 
@@ -83,17 +81,16 @@ def peek(limit: int) -> list[dict]:
 
 
 async def disconnect(username: str | None = None) -> None:
-    async with _lock:
-        targets = [normalize(username)] if username else list(sessions)
-        for user in targets:
-            sess = sessions.pop(user, None)
-            if not sess:
-                continue
-            client, task = sess.get("client"), sess.get("task")
-            if client:
-                spawn(client.disconnect())
-            elif task and not task.done():
-                task.cancel()
+    targets = [normalize(username)] if username else list(sessions)
+    for user in targets:
+        sess = sessions.pop(user, None)
+        if not sess:
+            continue
+        client, task = sess.get("client"), sess.get("task")
+        if client:
+            spawn(client.disconnect())
+        elif task and not task.done():
+            task.cancel()
 
 
 def list_sessions() -> list[dict]:
