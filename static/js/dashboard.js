@@ -1,6 +1,7 @@
 // Location: static/js/dashboard.js
 import { DASH_POLL_MS, EVENT_POLL_MS, EVENT_TAIL, FEED_MAX, SEEN_MAX } from './config.js';
 import { esc, fmt, relTime, avatarMarkup } from './utils.js';
+import { openChatPanel } from './chatpanel.js';
 
 const $ = (id) => document.getElementById(id);
 const seen = new Set();
@@ -10,6 +11,7 @@ function streamerCard(s) {
   return `
     <a class="sc" href="https://www.tiktok.com/@${encodeURIComponent(s.username)}/live" target="_blank" rel="noopener">
       <span class="live-ribbon">LIVE</span>
+      <button class="sc-chat-btn" type="button" data-username="${esc(s.username)}" aria-label="Lihat chat">💬</button>
       ${avatarMarkup(s.username, 'av-lg')}
       <div class="sc-info">
         <div class="sc-name">@${esc(s.username)}</div>
@@ -92,6 +94,14 @@ async function fetchEvents() {
 }
 
 export function initDashboard() {
+  $('sgrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.sc-chat-btn');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openChatPanel(btn.dataset.username);
+  });
+
   fetchDashboard();
   fetchEvents();
   setInterval(fetchDashboard, DASH_POLL_MS);

@@ -5,6 +5,9 @@ export const EVENT_TAIL = 30;
 export const FEED_MAX = 20;
 export const SEEN_MAX = 2000;
 
+export const CHAT_POLL_MS = 2000;
+export const CHAT_SEEN_MAX = 500;
+
 export const LB_POLL_MS = 10000;
 export const LB_STREAMERS_POLL_MS = 60000;
 export const LB_LIMIT = 10;
@@ -13,7 +16,7 @@ export const LB_DEFAULT_PERIOD = 'weekly';
 export const CAROUSEL_MS = 5000;
 export const BANNERS = [
   { src: '/static/img/banner/rolive.png' },
-  { src: '/static/img/banner/mcgame2.png' },//href: 'https://link-tujuan-kamu'
+  { src: '/static/img/banner/mcgame2.png' },
 ];
 
 export const GRADIENTS = [

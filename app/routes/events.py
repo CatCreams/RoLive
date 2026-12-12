@@ -14,5 +14,10 @@ async def poll(limit: int = Query(default=settings.POLL_DEFAULT, ge=1)):
 
 
 @router.get("/api/events")
-async def public_events():
-    return sessions.peek(settings.PEEK_DEFAULT)
+async def public_events(
+    limit: int = Query(default=settings.PEEK_DEFAULT, ge=1, le=settings.POLL_MAX),
+    username: str | None = Query(default=None),
+    type: str | None = Query(default=None),
+):
+    normalized = username.lstrip("@").lower() if username else None
+    return sessions.peek(limit, username=normalized, type_=type)
