@@ -40,3 +40,14 @@ window.addEventListener('resize', () => {
   const active = buttons.find((b) => b.classList.contains('active'));
   if (active) moveIndicator(active);
 });
+
+fetch('/api/dashboard')
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    if (!d) return;
+    const link = document.getElementById('rb-link');
+    const playing = document.getElementById('rb-playing');
+    if (link && d.roblox?.url) link.href = d.roblox.url;
+    if (playing) playing.textContent = d.roblox?.playing ?? 0;
+  })
+  .catch(() => {});

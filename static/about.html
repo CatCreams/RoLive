@@ -12,10 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
   <link rel="stylesheet" href="/static/css/sidebar.css">
+  <link rel="stylesheet" href="/static/css/splash.css">
   <link rel="stylesheet" href="/static/css/about.css">
+  <script>try{if(!sessionStorage.getItem('rolive-splash'))document.documentElement.classList.add('splash-on')}catch(e){}</script>
 </head>
 
 <body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <img class="splash-logo" src="/static/img/logo.png" alt="">
+      <div class="splash-bar"><span></span></div>
+      <div class="splash-text">Menghubungkan Live ke Roblox</div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-top">
@@ -43,6 +53,12 @@
           <span class="nav-label">Cara Pakai</span>
         </a>
       </nav>
+      <div class="sidebar-foot">
+        <a class="btn-game-side" id="rb-link" href="#" target="_blank" rel="noopener" title="Main di Roblox">
+          <span class="gm-ic">🎮</span>
+          <span class="gm-text">Main di Roblox<small><b id="rb-playing">0</b> online</small></span>
+        </a>
+      </div>
     </aside>
 
     <div class="main-content">
@@ -137,6 +153,7 @@
     </div>
   </div>
 
+  <script type="module" src="/static/js/splash.js"></script>
   <script type="module" src="/static/js/sidebar.js"></script>
   <script type="module" src="/static/js/about.js"></script>
 </body>
