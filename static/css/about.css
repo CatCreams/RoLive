@@ -1,0 +1,276 @@
+/* Location: static/css/about.css */
+.about-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-in .6s ease forwards;
+}
+
+@keyframes hero-in {
+  to { opacity: 1; transform: none; }
+}
+
+.flow {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 0 auto 8px;
+  display: block;
+  overflow: visible;
+}
+
+.flow-line {
+  stroke: var(--line2);
+  stroke-width: 2;
+  fill: none;
+}
+
+.flow-line-dash {
+  stroke: var(--line);
+  stroke-dasharray: 6 7;
+}
+
+.flow-line-thin {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.node circle {
+  fill: var(--card);
+  stroke: var(--cyan);
+  stroke-width: 2;
+  animation: node-pulse 3.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.node-muted circle {
+  stroke: var(--line2);
+  animation: none;
+}
+
+@keyframes node-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0)); }
+  15% { filter: drop-shadow(0 0 7px rgba(34, 211, 238, .55)); }
+  30% { filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0)); }
+}
+
+.node text {
+  font-size: 22px;
+  text-anchor: middle;
+}
+
+.flow-label {
+  font-size: 12px;
+  fill: var(--text2);
+  text-anchor: middle;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.flow-label-muted {
+  fill: var(--text3);
+}
+
+.flow-dot {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, .8));
+}
+
+.about-wrap h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.tagline {
+  color: var(--text2);
+  font-size: .95rem;
+  max-width: 480px;
+  margin: 10px auto 0;
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+
+.tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text2);
+  font: 600 .88rem 'DM Sans', sans-serif;
+  padding: 10px 4px;
+  margin-right: 24px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: var(--text);
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--cyan);
+  transition: transform .28s ease, width .28s ease;
+}
+
+.tab-panels {
+  position: relative;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.tab-panel.switching {
+  animation: panel-in .28s ease;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tab-panel p {
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.tab-panel code {
+  background: #060b18;
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: .85em;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.f-ic {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #060b18;
+  border: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.feature-list b {
+  display: block;
+  font-size: .88rem;
+  margin-bottom: 2px;
+}
+
+.feature-list span {
+  color: var(--text2);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+.stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-pill {
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--text2);
+  background: #060b18;
+  border: 1px solid var(--line);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  transition: border-color .2s, transform .2s;
+}
+
+.contact-card:hover {
+  border-color: var(--line2);
+  transform: translateY(-2px);
+}
+
+.c-ic {
+  font-size: 1.3rem;
+}
+
+.contact-card b {
+  display: block;
+  font-size: .88rem;
+}
+
+.contact-card span {
+  color: var(--text2);
+  font-size: .78rem;
+}
+
+.about-foot {
+  text-align: center;
+  color: var(--text3);
+  font-size: .75rem;
+  padding: 24px 0 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .node circle,
+  .tab-panel.switching {
+    animation: none !important;
+  }
+  .flow-dot {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .flow-label { font-size: 10px; }
+  .node text { font-size: 18px; }
+}

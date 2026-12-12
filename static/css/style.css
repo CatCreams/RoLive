@@ -728,3 +728,14 @@ header {
     max-width: 100%;
   }
 }
+
+.btn-about {
+  color: var(--text2);
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-about:hover {
+  color: var(--text);
+}

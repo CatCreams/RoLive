@@ -17,6 +17,11 @@ async def index():
     return FileResponse(settings.STATIC_DIR / "index.html")
 
 
+@router.get("/about", include_in_schema=False)
+async def about_page():
+    return FileResponse(settings.STATIC_DIR / "about.html")
+
+
 @router.get("/api/dashboard")
 async def dashboard_data():
     return {

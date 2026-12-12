@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Location: static/about.html -->
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang &amp; Kontak · RoLive</title>
+  <link rel="icon" href="/static/img/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/about.css">
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="/"><img class="logo-img" src="/static/img/logo.png" alt="RoLive"></a>
+    <div class="hdr-right">
+      <a class="btn-game" href="/">← Dashboard</a>
+    </div>
+  </header>
+
+  <main class="about-wrap">
+    <section class="hero" id="hero">
+      <svg class="flow" viewBox="0 0 820 260" role="img" aria-label="Alur data TikTok Live ke Roblox">
+        <line x1="70" y1="70" x2="310" y2="70" class="flow-line" />
+        <line x1="310" y1="70" x2="570" y2="40" class="flow-line" />
+        <line x1="570" y1="40" x2="770" y2="40" class="flow-line" />
+        <line x1="310" y1="70" x2="570" y2="170" class="flow-line flow-line-dash" />
+        <line x1="570" y1="170" x2="770" y2="40" class="flow-line flow-line-dash" />
+        <line x1="310" y1="70" x2="310" y2="200" class="flow-line flow-line-thin" />
+
+        <path id="flow-path" d="M70,70 L310,70 L570,40 L770,40" fill="none" stroke="none" />
+
+        <g class="node" style="--d:0s"><circle cx="70" cy="70" r="26" /><text x="70" y="78">📱</text></g>
+        <g class="node" style="--d:.3s"><circle cx="310" cy="70" r="30" /><text x="310" y="79">🔗</text></g>
+        <g class="node" style="--d:.6s"><circle cx="570" cy="40" r="24" /><text x="570" y="48">📡</text></g>
+        <g class="node" style="--d:.9s"><circle cx="770" cy="40" r="26" /><text x="770" y="48">🎮</text></g>
+        <g class="node node-muted"><circle cx="570" cy="170" r="20" /><text x="570" y="177">🔁</text></g>
+        <g class="node node-muted"><circle cx="310" cy="200" r="20" /><text x="310" y="207">🏆</text></g>
+
+        <circle class="flow-dot" r="5">
+          <animateMotion dur="3.6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#flow-path" />
+          </animateMotion>
+        </circle>
+
+        <text x="70" y="112" class="flow-label">TikTok Live</text>
+        <text x="310" y="118" class="flow-label">RoLive</text>
+        <text x="570" y="76" class="flow-label">MessagingService</text>
+        <text x="770" y="76" class="flow-label">Roblox</text>
+        <text x="570" y="204" class="flow-label flow-label-muted">Polling fallback</text>
+        <text x="310" y="236" class="flow-label flow-label-muted">Leaderboard</text>
+      </svg>
+
+      <h1>RoLive</h1>
+      <p class="tagline">Nyambungin TikTok Live ke game Roblox kamu — gift, like, follow, chat, langsung masuk ke server.</p>
+    </section>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="tentang" type="button">Tentang</button>
+      <button class="tab-btn" data-tab="kontak" type="button">Kontak</button>
+      <span class="tab-indicator" id="tab-indicator"></span>
+    </nav>
+
+    <div class="tab-panels" id="tab-panels">
+      <section class="tab-panel active" data-panel="tentang">
+        <p>
+          RoLive nangkep event dari TikTok Live kamu secara real-time, terus ngirimnya ke game Roblox lewat
+          MessagingService — tanpa delay polling yang berat. Kalau MessagingService lagi bermasalah, otomatis
+          jatuh ke HTTP polling sebagai cadangan, jadi event gak pernah putus.
+        </p>
+
+        <ul class="feature-list">
+          <li><span class="f-ic">⚡</span><div><b>Event real-time</b><span>Gift, like, follow, dan chat dari TikTok Live masuk ke game dalam hitungan detik.</span></div></li>
+          <li><span class="f-ic">📡</span><div><b>Push ke Roblox</b><span>Lewat MessagingService, dengan batching &amp; rate limiting biar gak kena throttle.</span></div></li>
+          <li><span class="f-ic">🔁</span><div><b>Fallback polling</b><span><code>/events/poll</code> dan <code>/api/events</code> otomatis jalan kalau MessagingService bermasalah.</span></div></li>
+          <li><span class="f-ic">🖼️</span><div><b>Avatar proxy &amp; cache</b><span>Cache di memory dan disk, lengkap sama thumbnail RGBA buat dipakai di Roblox.</span></div></li>
+          <li><span class="f-ic">🏆</span><div><b>Leaderboard gifter</b><span>Disimpan di SQLite, bisa dilihat per streamer atau global.</span></div></li>
+          <li><span class="f-ic">🎁</span><div><b>Katalog gift Eulerstream</b><span>Konversi gift ke coin otomatis sesuai katalog terbaru.</span></div></li>
+          <li><span class="f-ic">📊</span><div><b>Dashboard monitoring</b><span>Pantau streamer live, statistik, dan leaderboard dari satu halaman.</span></div></li>
+        </ul>
+
+        <div class="stack-row">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">FastAPI</span>
+          <span class="stack-pill">SQLite</span>
+          <span class="stack-pill">Roblox MessagingService</span>
+          <span class="stack-pill">TikTok Live</span>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="kontak">
+        <p>RoLive dibuat dan dirawat oleh <b>McGame Studio</b>. Ada pertanyaan, mau request fitur, atau nemu bug? Mampir aja ke salah satu kanal di bawah.</p>
+
+        <div class="contact-list">
+          <a class="contact-card" href="https://discord.gg/UPggSykdwM" target="_blank" rel="noopener">
+            <span class="c-ic">💬</span>
+            <div><b>Discord</b><span>McGame Studio — diskusi, update, dan bantuan</span></div>
+          </a>
+          <a class="contact-card" href="https://www.youtube.com/@CatCreamGT" target="_blank" rel="noopener">
+            <span class="c-ic">▶️</span>
+            <div><b>YouTube</b><span>@CatCreamGT — demo &amp; update project</span></div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="about-foot">© McGame Studio</footer>
+
+  <script type="module" src="/static/js/about.js"></script>
+</body>
+
+</html>
