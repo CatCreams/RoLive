@@ -1,5 +1,5 @@
-TikTokLive==6.4.3
-pyee==11.1.1
+TikTokLive==7.0.1
+pyee==13.0.1
 fastapi
 uvicorn
 httpx
