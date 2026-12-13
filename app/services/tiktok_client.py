@@ -101,18 +101,18 @@ def _register(client: TikTokLiveClient, username: str, sess: dict) -> None:
     @client.on(GiftEvent)
     async def on_gift(event):
         gift = event.gift
+        if gift is None:
+            return
         is_final = (not gift.streakable) or (not event.streaking)
 
-        info = getattr(gift, "info", None)
-        gift_name = getattr(gift, "name", None) or getattr(info, "name", None) or "unknown"
-        gift_id = str(getattr(gift, "id", None) or getattr(info, "id", None) or "0")
+        gift_name = getattr(gift, "name", None) or "unknown"
+        gift_id = str(getattr(gift, "id", None) or "0")
         count = event.repeat_count or 1
         sender = _sender(event)
 
         if is_final and sender["senderUid"]:
-            coins = gifts.get_coins(gift_id, count)
-            if coins <= 0:
-                coins = (getattr(info, "diamond_count", 0) or 0) * count or count
+            diamonds = getattr(gift, "diamond_count", 0) or 0
+            coins = diamonds * count if diamonds > 0 else (gifts.get_coins(gift_id, count) or count)
 
             spawn(asyncio.to_thread(
                 leaderboard.add_gift,
