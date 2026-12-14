@@ -29,6 +29,9 @@
 
 ---
 
+## Tentang
+RoLive adalah jembatan antara TikTok Live dan Roblox. Backend ini menangkap gift, like, follow, dan chat dari siaran TikTok Live, lalu mengirimkannya ke game Roblox secara real-time melalui MessagingService (dengan cadangan HTTP polling). Dengan RoLive, streamer dan developer bisa membuat game interaktif yang bereaksi langsung terhadap penontonnya, lengkap dengan leaderboard gifter, proxy avatar, dan dashboard monitoring.
+
 ## Fitur
 
 - **Event real-time**: gift, like, follow, chat dari TikTok Live
