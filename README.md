@@ -428,6 +428,16 @@ sudo systemctl restart rolive
 - `dashboard.html` di-serve via `StaticFiles`/`FileResponse`
 - Game URL di dashboard diisi dari `/api/dashboard` (`settings.ROBLOX_GAME_URL`)
 
+
+
+## Tampilan
+
+<p align="center">
+  <img width="1366" height="697" alt="lobby-connecting" src="https://github.com/user-attachments/assets/55e5285e-cf5d-4db6-8ee3-02a238b0758b" />
+<img width="1366" height="697" alt="lobby-live" src="https://github.com/user-attachments/assets/9de870dd-7277-4d24-a015-1dc21e721002" />
+<img width="1366" height="697" alt="top-gift-leaderboard" src="https://github.com/user-attachments/assets/6138381f-53a5-427e-8d6e-70bdf3f4d1cb" />
+</p>
+
 ## Komunitas
 
 Update, bantuan, dan info lainnya ada di Discord.
