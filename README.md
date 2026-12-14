@@ -61,7 +61,7 @@ sequenceDiagram
 ## Quick Start
 
 ```bash
-git clone https://github.com/USERNAME/rolive.git
+git clone https://github.com/CatCreams/RoLive.git
 cd rolive
 pip install -r requirements.txt
 cp .env.example .env
