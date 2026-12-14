@@ -115,7 +115,7 @@ Game terhubung ke backend lewat module **`RoLive`**, yang berjalan di server gam
 
 ### 2. Pasang module
 
-Letakkan module `RoLive` (beserta `Config`, `EventListener`, `SessionAPI`, `LeaderboardAPI`, `AvatarAPI`, `Status`, dan `AccountLink`) di `ServerScriptService.RoliveServices.RoLive`, lalu isi `Config`:
+Download module **RoLive** (sudah termasuk `Config`, `EventListener`, `SessionAPI`, `LeaderboardAPI`, `AvatarAPI`, `Status`, dan `AccountLink`) dari halaman **[Releases](https://github.com/CatCreamGT/rolive/releases/tag/RoLive)**, lalu drag masuk ke `ServerScriptService.RoliveServices.RoLive` di Roblox Studio. Setelah itu isi `Config`:
 
 ```lua
 -- Location: ServerScriptService.RoliveServices.RoLive.Config
