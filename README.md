@@ -1,8 +1,8 @@
 <div align="center">
 
-![RoLive](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=RoLive&fontSize=64&fontAlignY=38&desc=by%20McGame%20Studio&descAlignY=58&animation=fadeIn)
+![RoLive](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=RoLive&fontSize=70&fontAlignY=38&desc=TikTok%20Live%20%E2%86%92%20Roblox&descAlignY=58&animation=twinkling)
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=5865F2&center=true&vCenter=true&width=520&lines=TikTok+Live+%E2%86%92+Roblox;Gift%2C+like%2C+follow%2C+chat+real-time;Dibuat+oleh+McGame+Studio)](https://discord.gg/UPggSykdwM)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=5865F2&center=true&vCenter=true&width=560&lines=TikTok+Live+%E2%86%92+Roblox;Gift%2C+like%2C+follow%2C+chat+real-time;Deploy+di+Railway%2C+VPS%2C+atau+RDP;Dibuat+oleh+McGame+Studio)](https://discord.gg/UPggSykdwM)
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -11,6 +11,18 @@
 ![TikTok](https://img.shields.io/badge/TikTokLive-7.0.1-000000?logo=tiktok&logoColor=white)
 [![YouTube](https://img.shields.io/badge/YouTube-@CatCreamGT-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@CatCreamGT)
 [![Discord](https://img.shields.io/badge/Discord-McGame%20Studio-5865F2?logo=discord&logoColor=white)](https://discord.gg/UPggSykdwM)
+
+<br>
+
+[![Fitur](https://img.shields.io/badge/Fitur-5865F2?style=for-the-badge)](#fitur)
+[![Roblox](https://img.shields.io/badge/Penggunaan%20di%20Roblox-E2231A?style=for-the-badge)](#penggunaan-di-roblox)
+[![Railway](https://img.shields.io/badge/Deploy%20Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](#deploy-di-railway)
+[![RDP](https://img.shields.io/badge/Deploy%20RDP%20Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#deploy-di-rdp-windows)
+[![VPS](https://img.shields.io/badge/Deploy%20VPS%20Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#deploy-di-vps-linux)
+
+<br>
+
+<img src="https://skillicons.dev/icons?i=python,fastapi,sqlite,lua,windows,linux,github" alt="tech stack" />
 
 </div>
 
@@ -28,12 +40,18 @@
 
 ## Alur Kerja
 
-```
-TikTok Live ──► RoLive (FastAPI) ──┬──► MessagingService ──► Game Roblox
-                     │             │
-                     │             └──► /events/poll (fallback) ◄── Game Roblox
-                     ▼
-              SQLite (leaderboard)
+```mermaid
+sequenceDiagram
+    participant T as TikTok Live
+    participant R as RoLive (FastAPI)
+    participant M as MessagingService
+    participant G as Game Roblox
+    T->>R: gift / like / follow / chat
+    R->>R: simpan leaderboard (SQLite)
+    R-->>M: push batch (topic TikTokEvents)
+    M-->>G: event real-time
+    G->>R: GET /events/poll (fallback)
+    R-->>G: event dari antrean
 ```
 
 ## Quick Start
@@ -70,7 +88,7 @@ TikTokLive 7.x membutuhkan Python 3.10+ dan `pyee==13.0.1`. Versi lama (`6.4.3`,
 
 ## Konfigurasi
 
-Isi `.env` untuk lokal, atau **Variables** di Railway untuk server. Semua env var dan konstanta terpusat di `app/config.py`. Variabel yang ada tapi kosong dianggap tidak diset, jadi nilai default dipakai.
+Isi `.env` untuk lokal, VPS, atau RDP, dan **Variables** untuk Railway. Semua env var dan konstanta terpusat di `app/config.py`. Variabel yang ada tapi kosong dianggap tidak diset, jadi nilai default dipakai.
 
 | Variabel | Wajib | Fungsi |
 |---|---|---|
@@ -81,7 +99,7 @@ Isi `.env` untuk lokal, atau **Variables** di Railway untuk server. Semua env va
 | `BACKEND_URL` | Ya | URL publik backend (dipakai untuk URL avatar di `/api/sessions`) |
 | `ROBLOX_GAME_URL` | Tidak | URL game, ditampilkan di dashboard |
 | `PORT` | Tidak | Default `8080` |
-| `DB_PATH` | Di Railway: ya | Lokasi database. Default di folder aplikasi akan **hilang saat redeploy**; di Railway isi `/data/leaderboard.db` |
+| `DB_PATH` | Server: ya | Lokasi database. Default di folder aplikasi akan **hilang saat redeploy** di Railway, jadi arahkan ke volume atau folder di luar repo |
 | `AVATAR_CACHE_DIR` | Tidak | Cache avatar. Boleh dikosongkan, avatar akan diunduh ulang |
 | `TZ_OFFSET_HOURS` | Tidak | Default `7` |
 
@@ -101,7 +119,7 @@ Letakkan module `RoLive` (beserta `Config`, `EventListener`, `SessionAPI`, `Lead
 
 ```lua
 -- Location: ServerScriptService.RoliveServices.RoLive.Config
-Config.BackendBaseUrl = "https://domain-backend-kamu.up.railway.app"
+Config.BackendBaseUrl = "https://domain-backend-kamu"
 Config.ApiKey = "ISI_DENGAN_API_KEY_BACKEND" -- sama dengan API_KEY di backend
 Config.MessagingTopic = "TikTokEvents"
 ```
@@ -141,7 +159,8 @@ RoLive.Start() -- mulai menerima event
 RoLive.StartSession("username_tiktok")
 ```
 
-### Fungsi yang tersedia
+<details>
+<summary><b>Daftar fungsi RoLive</b></summary>
 
 | Kategori | Fungsi |
 |---|---|
@@ -153,7 +172,10 @@ RoLive.StartSession("username_tiktok")
 | Avatar | `GetTikTokAvatarRGBA(uid)`, `GetAvatarRGBA(username, fallbackUrl?)`, `ClearAvatarCache(username)` |
 | Lainnya | `GetDashboard()`, `GetTotalViewerCount()` |
 
-### Isi event
+</details>
+
+<details>
+<summary><b>Isi event</b></summary>
 
 | Field | Tipe | Keterangan |
 |---|---|---|
@@ -169,6 +191,8 @@ RoLive.StartSession("username_tiktok")
 | `message` | string | Khusus chat (maks. 200 karakter) |
 
 Payload MessagingService dibatasi sekitar 1 KB. Backend otomatis memecah batch yang terlalu besar dan memangkas pesan chat yang panjang.
+
+</details>
 
 ## Endpoint
 
@@ -214,24 +238,189 @@ app/
     └── img/favicon.ico
 ```
 
-## Deploy (Railway)
+## Deploy
 
-Entrypoint: `app.main:app` (sudah diatur di `Procfile`).
+Entrypoint: `app.main:app` (sudah diatur di `Procfile`). Pilih salah satu:
 
-1. Tambahkan **Volume** ke service backend, mount path `/data`.
-2. Isi **Variables**: semua variabel pada tabel konfigurasi di atas, dengan `DB_PATH=/data/leaderboard.db`.
-3. Biarkan **1 replica**. Volume tidak bisa dipakai bersama replica, dan setiap redeploy ada jeda singkat.
-4. Aktifkan **Backups** terjadwal pada volume, dan sesekali ekspor salinan database ke luar Railway.
-5. Jangan commit `.env`. Simpan semua key di Variables.
+| | Railway | RDP Windows | VPS Linux |
+|---|---|---|---|
+| Setup | Paling cepat | Sedang | Sedang |
+| HTTPS & domain | Otomatis | Pasang sendiri (Caddy) | Pasang sendiri (Caddy) |
+| Restart otomatis | Ya | Lewat NSSM | Lewat systemd |
+| Perawatan server | Tidak ada | Kamu sendiri | Kamu sendiri |
+| Kontrol | Terbatas | Penuh | Penuh |
 
-Tanpa `DB_PATH` yang mengarah ke volume, `leaderboard.db` ikut terhapus setiap redeploy.
+### Deploy di Railway
+
+1. Push repo ke GitHub. Di Railway pilih **New Project → Deploy from GitHub repo**.
+2. Isi **Variables**: semua variabel pada tabel konfigurasi di atas.
+3. Tambahkan **Volume** ke service backend, mount path `/data`, lalu isi `DB_PATH=/data/leaderboard.db`.
+4. Di **Settings → Networking**, buat domain publik. Isi `BACKEND_URL` dengan domain itu (`https://...`), dan pakai juga di `Config.BackendBaseUrl` di Roblox.
+5. Biarkan **1 replica**. Volume tidak bisa dipakai bersama replica, dan setiap redeploy ada jeda singkat.
+6. Aktifkan **Backups** terjadwal di tab Backups, dan sesekali ekspor salinan database ke luar Railway.
+7. Jangan commit `.env`. Simpan semua key di Variables.
+
+Tanpa `DB_PATH` yang mengarah ke volume, `leaderboard.db` ikut terhapus setiap redeploy. Update berikutnya cukup `git push`, Railway deploy otomatis.
+
+### Deploy di RDP Windows
+
+<details>
+<summary><b>Langkah lengkap (klik untuk membuka)</b></summary>
+
+**1. Persiapan**
+
+Pasang **Python 3.10+** dan **Git** dari situs resminya (centang *Add Python to PATH*), lalu unduh **NSSM** dari nssm.cc dan simpan `nssm.exe` di `C:\Windows\System32`.
+
+**2. Ambil kode dan pasang dependensi** (PowerShell)
+
+```powershell
+git clone https://github.com/USERNAME/rolive.git C:\rolive
+cd C:\rolive
+python -m venv venv
+.\venv\Scripts\pip install -r requirements.txt
+copy .env.example .env
+notepad .env
+```
+
+Isi `.env` seperti tabel konfigurasi. Simpan database di luar folder repo supaya `git pull` tidak menyentuhnya:
+
+```
+DB_PATH=D:\rolive-data\leaderboard.db
+AVATAR_CACHE_DIR=D:\rolive-data\avatar_cache
+```
+
+Buat foldernya: `mkdir D:\rolive-data`.
+
+**3. Jalankan sebagai Windows service**
+
+```powershell
+nssm install RoLive "C:\rolive\venv\Scripts\python.exe" "main.py"
+nssm set RoLive AppDirectory C:\rolive
+nssm set RoLive AppExit Default Restart
+nssm set RoLive AppStdout C:\rolive\logs\out.log
+nssm set RoLive AppStderr C:\rolive\logs\err.log
+mkdir C:\rolive\logs
+nssm start RoLive
+```
+
+Service otomatis hidup lagi setelah crash atau reboot.
+
+**4. Buka akses ke internet**
+
+Untuk tes cepat, buka port aplikasi:
+
+```powershell
+New-NetFirewallRule -DisplayName "RoLive 8080" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+```
+
+Untuk produksi, pakai domain dan **Caddy** (HTTPS otomatis). `Caddyfile`:
+
+```
+rolive.domainmu.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+Buka port 80 dan 443, lalu arahkan record DNS domain ke IP server. Setelah itu tutup port 8080 dari luar.
+
+**5. Update versi baru**
+
+```powershell
+cd C:\rolive
+git pull
+.\venv\Scripts\pip install -r requirements.txt
+nssm restart RoLive
+```
+
+**6. Backup harian**
+
+Jadwalkan skrip ini dengan Task Scheduler:
+
+```powershell
+C:\rolive\venv\Scripts\python.exe -c "import sqlite3, datetime; s=sqlite3.connect(r'D:\rolive-data\leaderboard.db'); d=sqlite3.connect(r'D:\backup\leaderboard_%s.db' % datetime.datetime.now().strftime('%Y%m%d_%H%M')); s.backup(d); d.close(); s.close()"
+```
+
+Salin hasilnya ke luar server secara berkala.
+
+**Keamanan RDP:** jangan biarkan port 3389 terbuka untuk semua IP. Batasi hanya dari IP-mu atau lewat VPN, dan pakai password yang panjang.
+
+**Troubleshooting**
+
+| Masalah | Cek |
+|---|---|
+| Service tidak jalan | `nssm status RoLive`, lalu baca `C:\rolive\logs\err.log` |
+| Tidak bisa diakses dari luar | Firewall Windows dan firewall panel penyedia VPS (port 8080, atau 80 dan 443 kalau pakai Caddy) |
+| Leaderboard kosong setelah restart | `DB_PATH` harus mengarah ke folder yang ada dan di luar repo |
+
+</details>
+
+### Deploy di VPS Linux
+
+<details>
+<summary><b>Langkah lengkap (klik untuk membuka)</b></summary>
+
+```bash
+sudo apt update && sudo apt install -y python3 python3-venv git
+sudo useradd -r -m rolive
+sudo -u rolive git clone https://github.com/USERNAME/rolive.git /opt/rolive
+cd /opt/rolive
+sudo -u rolive python3 -m venv venv
+sudo -u rolive ./venv/bin/pip install -r requirements.txt
+sudo -u rolive cp .env.example .env
+sudo mkdir -p /var/lib/rolive && sudo chown rolive /var/lib/rolive
+```
+
+Isi `/opt/rolive/.env`, termasuk `DB_PATH=/var/lib/rolive/leaderboard.db`.
+
+Service systemd, `/etc/systemd/system/rolive.service`:
+
+```ini
+[Unit]
+Description=RoLive
+After=network.target
+
+[Service]
+User=rolive
+WorkingDirectory=/opt/rolive
+EnvironmentFile=/opt/rolive/.env
+ExecStart=/opt/rolive/venv/bin/python main.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now rolive
+sudo journalctl -u rolive -f      # lihat log
+```
+
+HTTPS dengan Caddy (`/etc/caddy/Caddyfile`):
+
+```
+rolive.domainmu.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+Update versi baru:
+
+```bash
+cd /opt/rolive && sudo -u rolive git pull
+sudo -u rolive ./venv/bin/pip install -r requirements.txt
+sudo systemctl restart rolive
+```
+
+</details>
 
 ## Changelog
 
 - TikTokLive naik dari `6.4.3` ke `7.0.1` (memperbaiki "WebSocket rejected ... implying detection"); `pyee` naik ke `13.0.1`
 - Koin gift dihitung dari `gift.diamond_count`, katalog Eulerstream hanya fallback
 - `_env()` menganggap variabel kosong sebagai tidak diset
-- Penjelasan penggunaan di Roblox, deploy Railway, dan struktur project diperbarui
+- Panduan deploy untuk Railway, RDP Windows, dan VPS Linux; penjelasan penggunaan di Roblox
 - Entrypoint berubah dari `main:app` ke `app.main:app`
 - `sqlite3` dihapus dari `requirements.txt` (modul stdlib)
 - `asyncpg` dihapus (tidak dipakai, storage tetap SQLite)
@@ -248,7 +437,7 @@ Update, bantuan, dan info lainnya ada di Discord.
 
 <div align="center">
 
-![Footer](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer)
+![Footer](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer&animation=twinkling)
 
 **© McGame Studio**
 
