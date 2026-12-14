@@ -16,6 +16,7 @@
 
 [![Fitur](https://img.shields.io/badge/Fitur-5865F2?style=for-the-badge)](#fitur)
 [![Roblox](https://img.shields.io/badge/Penggunaan%20di%20Roblox-E2231A?style=for-the-badge)](#penggunaan-di-roblox)
+[![Download](https://img.shields.io/badge/Download%20Module-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/CatCreamGT/rolive/releases/tag/RoLive)
 [![Railway](https://img.shields.io/badge/Deploy%20Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](#deploy-di-railway)
 [![RDP](https://img.shields.io/badge/Deploy%20RDP%20Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#deploy-di-rdp-windows)
 [![VPS](https://img.shields.io/badge/Deploy%20VPS%20Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#deploy-di-vps-linux)
@@ -440,10 +441,11 @@ sudo systemctl restart rolive
 
 ## Komunitas
 
-Update, bantuan, dan info lainnya ada di Discord.
+Update, bantuan, download module, dan info lainnya ada di Discord.
 
-[![Discord](https://img.shields.io/badge/Join-Discord%20McGame%20Studio-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/UPggSykdwM)
-[![YouTube](https://img.shields.io/badge/Subscribe-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CatCreamGT)
+[![YouTube](https://img.shields.io/badge/YouTube-@CatCreamGT-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@CatCreamGT)
+[![Discord](https://img.shields.io/badge/Discord-McGame%20Studio-5865F2?logo=discord&logoColor=white)](https://discord.gg/UPggSykdwM)
+[![Download](https://img.shields.io/badge/Download-RoLive%20Module-181717?logo=github&logoColor=white)](https://github.com/CatCreamGT/rolive/releases/tag/RoLive)
 
 <div align="center">
 
