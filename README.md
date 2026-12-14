@@ -9,14 +9,14 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Roblox](https://img.shields.io/badge/Roblox-MessagingService-E2231A?logo=roblox&logoColor=white)
 ![TikTok](https://img.shields.io/badge/TikTokLive-7.0.1-000000?logo=tiktok&logoColor=white)
-[![YouTube](https://img.shields.io/badge/YouTube-@CatCreamGT-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@CatCreamGT)
+[![YouTube](https://img.shields.io/badge/YouTube-@CatCreams-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@CatCreams)
 [![Discord](https://img.shields.io/badge/Discord-McGame%20Studio-5865F2?logo=discord&logoColor=white)](https://discord.gg/UPggSykdwM)
 
 <br>
 
 [![Fitur](https://img.shields.io/badge/Fitur-5865F2?style=for-the-badge)](#fitur)
 [![Roblox](https://img.shields.io/badge/Penggunaan%20di%20Roblox-E2231A?style=for-the-badge)](#penggunaan-di-roblox)
-[![Download](https://img.shields.io/badge/Download%20Module-white?style=for-the-badge&logo=roblox&logoColor=2563EB)](https://github.com/CatCreamGT/rolive/releases/tag/RoLive)
+[![Download](https://img.shields.io/badge/Download%20Module-white?style=for-the-badge&logo=roblox&logoColor=2563EB)](https://github.com/CatCreams/rolive/releases/tag/RoLive)
 [![Railway](https://img.shields.io/badge/Deploy%20Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](#deploy-di-railway)
 [![RDP](https://img.shields.io/badge/Deploy%20RDP%20Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#deploy-di-rdp-windows)
 [![VPS](https://img.shields.io/badge/Deploy%20VPS%20Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#deploy-di-vps-linux)
@@ -116,7 +116,7 @@ Game terhubung ke backend lewat module **`RoLive`**, yang berjalan di server gam
 
 ### 2. Pasang module
 
-Download module **RoLive** (sudah termasuk `Config`, `EventListener`, `SessionAPI`, `LeaderboardAPI`, `AvatarAPI`, `Status`, dan `AccountLink`) dari halaman **[Releases](https://github.com/CatCreamGT/rolive/releases/tag/RoLive)**, lalu drag masuk ke `ServerScriptService.RoliveServices.RoLive` di Roblox Studio. Setelah itu isi `Config`:
+Download module **RoLive** (sudah termasuk `Config`, `EventListener`, `SessionAPI`, `LeaderboardAPI`, `AvatarAPI`, `Status`, dan `AccountLink`) dari halaman **[Releases](https://github.com/CatCreams/rolive/releases/tag/RoLive)**, lalu drag masuk ke `ServerScriptService.RoliveServices.RoLive` di Roblox Studio. Setelah itu isi `Config`:
 
 ```lua
 -- Location: ServerScriptService.RoliveServices.RoLive.Config
@@ -443,9 +443,9 @@ sudo systemctl restart rolive
 
 Update, bantuan, download module, dan info lainnya ada di Discord.
 
-[![YouTube](https://img.shields.io/badge/YouTube-@CatCreamGT-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@CatCreamGT)
+[![YouTube](https://img.shields.io/badge/YouTube-@CatCreams-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@CatCreams)
 [![Discord](https://img.shields.io/badge/Discord-McGame%20Studio-5865F2?logo=discord&logoColor=white)](https://discord.gg/UPggSykdwM)
-[![Download](https://img.shields.io/badge/Download-RoLive%20Module-white?logo=roblox&logoColor=2563EB)](https://github.com/CatCreamGT/rolive/releases/tag/RoLive)
+[![Download](https://img.shields.io/badge/Download-RoLive%20Module-white?logo=roblox&logoColor=2563EB)](https://github.com/CatCreams/rolive/releases/tag/RoLive)
 
 <div align="center">
 
