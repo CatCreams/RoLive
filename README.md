@@ -434,9 +434,9 @@ sudo systemctl restart rolive
 ## Tampilan
 
 <p align="center">
-  <img width="1366" height="697" alt="lobby-connecting" src="https://github.com/user-attachments/assets/55e5285e-cf5d-4db6-8ee3-02a238b0758b" />
-<img width="1366" height="697" alt="lobby-live" src="https://github.com/user-attachments/assets/9de870dd-7277-4d24-a015-1dc21e721002" />
-<img width="1366" height="697" alt="top-gift-leaderboard" src="https://github.com/user-attachments/assets/6138381f-53a5-427e-8d6e-70bdf3f4d1cb" />
+<img width="1366" height="697" alt="lobby-connecting" src="https://github.com/user-attachments/assets/666c6d2b-2a1d-4932-bf3a-f0d643397244" />
+<img width="1366" height="697" alt="lobby-live" src="https://github.com/user-attachments/assets/1d1821ec-8542-493c-942d-f18d995e03ca" />
+<img width="1366" height="697" alt="top-gift-leaderboard" src="https://github.com/user-attachments/assets/514daa6c-df30-46ed-999d-4b7ba811f285" />
 </p>
 
 ## Komunitas
